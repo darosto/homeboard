@@ -1,0 +1,17 @@
+services:
+  homeboard:
+    build: .
+    container_name: homeboard
+    restart: unless-stopped
+    ports:
+      - "8090:8000"
+    environment:
+      # WICHTIG: Vor dem Start ändern!
+      HOMEBOARD_ADMIN_PASSWORD: ${HOMEBOARD_ADMIN_PASSWORD:-admin}
+      HOMEBOARD_SECRET_KEY: ${HOMEBOARD_SECRET_KEY:-change-me-in-production}
+      HOMEBOARD_UPLOAD_DIR: /data/uploads
+    volumes:
+      - homeboard-data:/data
+
+volumes:
+  homeboard-data:

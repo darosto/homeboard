@@ -1,0 +1,19 @@
+<a class="card" href="{{ link.url }}" target="_blank" rel="noopener">
+  <span class="card-icon">
+    {% set icon = link_icon_url(link) %}
+    {% if icon %}
+      <img src="{{ icon }}" alt="" loading="lazy"
+           onerror="this.replaceWith(Object.assign(document.createElement('span'), {className: 'monogram', textContent: monogram(link.title), style: 'background:' + monogram_color(link.title)}))">
+    {% else %}
+      {# Platzhalter für lokale Adressen (z. B. 192.168.1.123:8006) #}
+      <span class="monogram monogram--placeholder"
+            title="{{ link.url }}"
+            style="background: {{ monogram_color(link.title) }}">{{ monogram(link.title) }}</span>
+    {% endif %}
+  </span>
+  <span class="card-body">
+    <span class="card-title">{{ link.title }}</span>
+    {% if link.description %}<span class="card-desc">{{ link.description }}</span>{% endif %}
+  </span>
+</a>
+

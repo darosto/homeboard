@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Darstellung – Homeboard{% endblock %}
+{% block content %}
+<h1>Darstellung</h1>
+
+<p class="empty">
+  <a href="/admin">&larr; Zurück zum Admin</a>
+</p>
+
+<section class="admin-section">
+  <h2>Hintergrundbild (Dashboard)</h2>
+
+  {% if request.query_params.get("error") == "typ" %}
+    <p class="error">Nicht erlaubter Dateityp. Erlaubt: {{ ["jpg", "jpeg", "png", "webp", "gif", "avif"] | join(", ") }}</p>
+  {% elif request.query_params.get("error") == "groesse" %}
+    <p class="error">Datei zu groß (max. 10 MB).</p>
+  {% endif %}
+
+  {% if current %}
+  <p>Aktuelles Bild: <code>{{ current }}</code></p>
+  {% if current.startswith("/uploads/") %}
+  <p><img src="{{ current }}" alt="Aktuelles Hintergrundbild" class="bg-preview"></p>
+  {% endif %}
+  <form method="post" action="/admin/appearance/delete" class="inline">
+    <button type="submit" class="btn btn-danger">Hintergrund entfernen</button>
+  </form>
+  {% else %}
+  <p class="empty">Kein Hintergrundbild gesetzt.</p>
+  {% endif %}
+
+  <form method="post" action="/admin/appearance">
+    <label for="background">Bild-URL (extern, http/https)</label>
+    <input id="background" type="text" name="background" value="{{ '' if current.startswith('/uploads/') else current }}"
+           placeholder="https://example.org/wallpaper.jpg">
+    <span class="hint">Wird als CSS-Hintergrund mit dunklem Overlay angezeigt.</span>
+    <button type="submit" class="btn">URL speichern</button>
+  </form>
+
+  <form method="post" action="/admin/appearance/upload" enctype="multipart/form-data">
+    <label for="file">Oder Bild hochladen (landet im Docker-Volume)</label>
+    <input id="file" type="file" name="file" accept="image/*">
+    <button type="submit" class="btn">Hochladen</button>
+  </form>
+</section>
+{% endblock %}

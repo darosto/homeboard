@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Homeboard{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body {% if background %}class="has-bg" style="background-image: url('{{ background }}');"{% endif %}>
+  <header class="topbar">
+    <a href="/" class="brand">homeboard<span class="caret">_</span></a>
+    <nav>
+      <a href="/">Dashboard</a>
+      {% if request.session.get("admin") %}
+        <a href="/admin">Admin</a>
+        <form method="post" action="/admin/logout" class="inline">
+          <button type="submit" class="link-btn">Logout</button>
+        </form>
+      {% else %}
+        <a href="/admin/login">Login</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ "Link bearbeiten" if link else "Neuer Link" }} – Homeboard{% endblock %}
+{% block content %}
+<div class="auth-box">
+  <h1>{{ "Link bearbeiten" if link else "Neuer Link" }}</h1>
+  <form method="post" action="{{ '/admin/links/' ~ link.id if link else '/admin/links' }}">
+    <label for="title">Titel</label>
+    <input type="text" id="title" name="title" value="{{ link.title if link else '' }}" required autofocus>
+
+    <label for="url">URL</label>
+    <input type="url" id="url" name="url" value="{{ link.url if link else '' }}" required placeholder="https://…">
+
+    <label for="description">Beschreibung</label>
+    <input type="text" id="description" name="description" value="{{ link.description if link else '' }}">
+
+    <label for="icon">Icon (selfh.st)</label>
+    <input type="text" id="icon" name="icon" list="icon-slugs" autocomplete="off"
+           value="{{ link.icon if link else '' }}" placeholder="z. B. jellyfin, nextcloud, pihole">
+    <datalist id="icon-slugs"></datalist>
+    <small class="hint">Optional. Leer lassen = Favicon vom Zielserver bzw. Monogramm.</small>
+
+    <label for="category_id">Kategorie</label>
+    <select id="category_id" name="category_id">
+      <option value="">– Keine –</option>
+      {% for category in categories %}
+      <option value="{{ category.id }}" {% if link and link.category_id == category.id %}selected{% endif %}>
+        {{ category.name }}
+      </option>
+      {% endfor %}
+    </select>
+
+    <label for="sort_order">Reihenfolge</label>
+    <input type="number" id="sort_order" name="sort_order" value="{{ link.sort_order if link else 0 }}">
+
+    <div class="form-actions">
+      <a href="/admin" class="btn btn-secondary">Abbrechen</a>
+      <button type="submit" class="btn">Speichern</button>
+    </div>
+  </form>
+</div>
+<script>
+  // selfh.st-Slugs für die Autocomplete nachladen
+  fetch("/admin/api/icon-slugs")
+    .then((r) => (r.ok ? r.json() : []))
+    .then((slugs) => {
+      const dl = document.getElementById("icon-slugs");
+      dl.replaceChildren(...slugs.map((s) => Object.assign(document.createElement("option"), { value: s })));
+    })
+    .catch(() => {});
+</script>
+{% endblock %}

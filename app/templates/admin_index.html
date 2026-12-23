@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Admin – Homeboard{% endblock %}
+{% block content %}
+<h1>Admin</h1>
+
+<section class="admin-section">
+  <div class="section-head">
+    <h2>Darstellung</h2>
+    <a href="/admin/appearance" class="btn btn-small">Hintergrundbild</a>
+  </div>
+</section>
+
+<section class="admin-section">
+  <div class="section-head">
+    <h2>Kategorien</h2>
+    <a href="/admin/categories/new" class="btn btn-small">+ Neue Kategorie</a>
+  </div>
+  {% if categories %}
+  <table>
+    <thead><tr><th>Reihenfolge</th><th>Name</th><th></th></tr></thead>
+    <tbody>
+      {% for category in categories %}
+      <tr>
+        <td>{{ category.sort_order }}</td>
+        <td>{{ category.name }}</td>
+        <td class="actions">
+          <a href="/admin/categories/{{ category.id }}/edit" class="btn btn-small">Bearbeiten</a>
+          <form method="post" action="/admin/categories/{{ category.id }}/delete" class="inline"
+                onsubmit="return confirm('Kategorie wirklich löschen? Links werden erhalten.');">
+            <button type="submit" class="btn btn-small btn-danger">Löschen</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">Noch keine Kategorien.</p>
+  {% endif %}
+</section>
+
+<section class="admin-section">
+  <div class="section-head">
+    <h2>Links</h2>
+    <a href="/admin/links/new" class="btn btn-small">+ Neuer Link</a>
+  </div>
+  {% if links %}
+  <table>
+    <thead><tr><th>Titel</th><th>URL</th><th>Kategorie</th><th></th></tr></thead>
+    <tbody>
+      {% for link in links %}
+      {% set cat = categories | selectattr("id", "equalto", link.category_id) | list %}
+      <tr>
+        <td>{{ link.title }}</td>
+        <td><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.url }}</a></td>
+        <td>{{ cat[0].name if cat else "–" }}</td>
+        <td class="actions">
+          <a href="/admin/links/{{ link.id }}/edit" class="btn btn-small">Bearbeiten</a>
+          <form method="post" action="/admin/links/{{ link.id }}/delete" class="inline"
+                onsubmit="return confirm('Link wirklich löschen?');">
+            <button type="submit" class="btn btn-small btn-danger">Löschen</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">Noch keine Links.</p>
+  {% endif %}
+</section>
+{% endblock %}

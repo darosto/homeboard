@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & lokale Daten
+.env
+data/
+tests/test.db
+uploads/
+
+# Sonstiges
+*.log

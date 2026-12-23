@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ "Kategorie bearbeiten" if category else "Neue Kategorie" }} – Homeboard{% endblock %}
+{% block content %}
+<div class="auth-box">
+  <h1>{{ "Kategorie bearbeiten" if category else "Neue Kategorie" }}</h1>
+  <form method="post" action="{{ '/admin/categories/' ~ category.id if category else '/admin/categories' }}">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" value="{{ category.name if category else '' }}" required autofocus>
+
+    <label for="sort_order">Reihenfolge</label>
+    <input type="number" id="sort_order" name="sort_order" value="{{ category.sort_order if category else 0 }}">
+
+    <div class="form-actions">
+      <a href="/admin" class="btn btn-secondary">Abbrechen</a>
+      <button type="submit" class="btn">Speichern</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
