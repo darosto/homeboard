@@ -1,8 +1,7 @@
 # Homeboard
 
-Selbst gehostetes Dashboard im Stil von [gethomepage.org](https://gethomepage.org) –
-Kacheln für deine Homeserver-Instanzen, gruppiert nach Kategorien und über ein
-Admin-Menü pflegbar.
+Selbst gehostetes Dashboard – Kacheln für deine Homeserver-Instanzen, gruppiert
+nach Kategorien und über ein Admin-Menü pflegbar.
 
 - **Stack:** FastAPI + Jinja2 + HTMX-freundliche Formulare, SQLModel, SQLite
 - **Auth:** Session-Login für den Admin-Bereich; das Dashboard selbst ist öffentlich
