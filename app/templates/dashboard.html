@@ -2,7 +2,7 @@
 {% block content %}
 {% for category in categories %}
   <section class="category">
-    <h2 class="prompt"><span class="prompt-user">peter@home</span>:<span class="prompt-path">~/{{ category.name }}</span>$</h2>
+    <h2 class="prompt"><span class="prompt-user">homeserver</span>:<span class="prompt-path">~/{{ category.name }}</span>$</h2>
     <div class="cards">
       {% for link in by_category.get(category.id, []) %}
         {% include "_card.html" %}
@@ -13,7 +13,7 @@
 
 {% if uncategorized %}
   <section class="category">
-    <h2 class="prompt"><span class="prompt-user">peter@home</span>:<span class="prompt-path">~/_other</span>$</h2>
+    <h2 class="prompt"><span class="prompt-user">homeserver</span>:<span class="prompt-path">~/_other</span>$</h2>
     <div class="cards">
       {% for link in uncategorized %}
         {% include "_card.html" %}
